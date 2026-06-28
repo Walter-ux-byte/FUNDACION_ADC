@@ -58,7 +58,7 @@
         <p class="db-subtitle">Gestión institutional de beneficiarios · Panel de control</p>
       </div>
     </div>
-    <div class="db-header-actions" *ngIf="puedeGestionarUsuarios">
+    <div class="db-header-actions">
       <input id="excelInput" type="file" accept=".xlsx,.xls" (change)="onFileSelected($event)" hidden>
       <button class="db-btn-sm db-btn-sm--outline" (click)="seleccionarExcel()" type="button">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
@@ -174,7 +174,7 @@
     </div>
   </div>
 
-  <div class="db-card" *ngIf="puedeGestionarUsuarios && personas.length > 0">
+  <div class="db-card" *ngIf="personas.length > 0">
     <div class="db-card-header-row">
       <div class="db-card-title">
         <span class="db-section-num">📊</span>
@@ -296,9 +296,9 @@
       </div>
       <div class="db-grid db-grid--7">
         <div class="db-field">
-          <label for="numero">Nº</label>
-          <input id="numero" type="number" formControlName="numero" placeholder="—"/>
-        </div>
+  <label for="numero">Nº <span class="db-auto-badge">AUTO</span></label>
+  <input id="numero" type="number" formControlName="numero" placeholder="Auto" class="db-calc" readonly/>
+</div>
         <div class="db-field">
           <label for="nombres">Nombres <span class="req">*</span></label>
           <input id="nombres" type="text" formControlName="nombres"
@@ -318,9 +318,9 @@
           </div>
         </div>
         <div class="db-field">
-          <label for="codigo">Código</label>
-          <input id="codigo" type="text" formControlName="codigo" placeholder="BEN-001"/>
-        </div>
+  <label for="codigo">Código <span class="db-auto-badge">AUTO</span></label>
+  <input id="codigo" type="text" formControlName="codigo" placeholder="Auto" class="db-calc" readonly/>
+</div>
         <div class="db-field">
           <label for="sexo">Sexo</label>
           <select id="sexo" formControlName="sexo">

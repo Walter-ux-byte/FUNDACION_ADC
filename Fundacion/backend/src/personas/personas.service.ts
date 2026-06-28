@@ -38,9 +38,23 @@ export class PersonasService implements OnModuleInit {
   }
 
   async create(createPersonaDto: Partial<Persona>): Promise<Persona> {
-    const persona = this.personasRepository.create(createPersonaDto);
-    return this.personasRepository.save(persona);
-  }
+  // Calcular próximo número automáticamente
+  const maxNumero = await this.personasRepository
+    .createQueryBuilder('p')
+    .select('MAX(p.numero)', 'max')
+    .getRawOne();
+  const siguienteNumero = (maxNumero?.max ?? 0) + 1;
+
+  // Generar código automático tipo "001", "002", etc.
+  const codigoAuto = siguienteNumero.toString().padStart(3, '0');
+
+  const persona = this.personasRepository.create({
+    ...createPersonaDto,
+    numero: siguienteNumero,
+    codigo: codigoAuto,
+  });
+  return this.personasRepository.save(persona);
+}
 
   async findAll(): Promise<Persona[]> {
     return this.personasRepository.find({

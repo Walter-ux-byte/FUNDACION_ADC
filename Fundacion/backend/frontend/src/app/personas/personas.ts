@@ -144,7 +144,7 @@ export class PersonasComponent implements OnInit, OnDestroy {
       ciudad_origen:      [''],
       direccion:          [''],
       // Fila 3
-      codigo_pais:                ['Ecuador (+593)', [Validators.required]],
+      codigo_pais:                ['+593', [Validators.required]],
       telefono_contacto:          [''],
       representante:              [''],
       derivado_por:               [''],
@@ -223,7 +223,7 @@ export class PersonasComponent implements OnInit, OnDestroy {
       next: (r: any) => {
         this.cargando     = false;
         this.mensajeExito = `Persona registrada con éxito${r?.id ? ' — ID: ' + r.id : ''}.`;
-        this.form.reset({ codigo_pais: 'Ecuador (+593)' });
+        this.form.reset({ codigo_pais: '+593' });
       },
       error: (err) => {
         this.cargando     = false;

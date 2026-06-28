@@ -122,10 +122,9 @@
       <div class="pf-grid pf-grid--7">
 
         <div class="pf-field">
-          <label for="numero">Nº</label>
-          <input id="numero" type="number" formControlName="numero" placeholder="—"/>
-        </div>
-
+  <label for="numero">Nº <span class="pf-calc-badge">AUTO</span></label>
+  <input id="numero" type="number" formControlName="numero" placeholder="Auto" class="pf-calc" readonly/>
+</div>
         <div class="pf-field">
           <label for="nombres">Nombres <span class="req">*</span></label>
           <input id="nombres" type="text" formControlName="nombres"
@@ -149,9 +148,9 @@
         </div>
 
         <div class="pf-field">
-          <label for="codigo">Código</label>
-          <input id="codigo" type="text" formControlName="codigo" placeholder="BEN-001"/>
-        </div>
+  <label for="codigo">Código <span class="pf-calc-badge">AUTO</span></label>
+  <input id="codigo" type="text" formControlName="codigo" placeholder="Auto" class="pf-calc" readonly/>
+</div>
 
         <div class="pf-field">
           <label for="sexo">Sexo</label>
@@ -244,9 +243,11 @@
         <div class="pf-field">
           <label for="codigo_pais">Código País <span class="req">*</span></label>
           <select id="codigo_pais" formControlName="codigo_pais"
-                  [class.pf-invalid]="isInvalid('codigo_pais')">
-            <option *ngFor="let p of paises" [value]="p.nombre">{{ p.nombre }}</option>
-          </select>
+        [class.pf-invalid]="isInvalid('codigo_pais')">
+  <option *ngFor="let p of paises" [value]="p.prefijo">
+    {{ p.nombre }} ({{ p.codigo }}) {{ p.prefijo }}
+  </option>
+</select>
           <div class="pf-error" *ngIf="isInvalid('codigo_pais')">Obligatorio.</div>
         </div>
 
