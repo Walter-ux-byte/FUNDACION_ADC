@@ -38,23 +38,25 @@ export class PersonasService implements OnModuleInit {
   }
 
   async create(createPersonaDto: Partial<Persona>): Promise<Persona> {
-  // Calcular próximo número automáticamente
-  const maxNumero = await this.personasRepository
-    .createQueryBuilder('p')
-    .select('MAX(p.numero)', 'max')
-    .getRawOne();
-  const siguienteNumero = (maxNumero?.max ?? 0) + 1;
+    // Calcular próximo número automáticamente
+    const maxNumero = await this.personasRepository
+      .createQueryBuilder('p')
+      .select('MAX(p.numero)', 'max')
+      .getRawOne();
+    const siguienteNumero = (maxNumero?.max ?? 0) + 1;
 
-  // Generar código automático tipo "001", "002", etc.
-  const codigoAuto = siguienteNumero.toString().padStart(3, '0');
+    // Generar código automático tipo "001", "002", etc.
+    // ⚠️ OJO: esto SOBRESCRIBE cualquier "codigo" que venga en createPersonaDto
+    // (por ejemplo, si tu CreateBeneficiarioDto también trae un campo "codigo" del formulario)
+    const codigoAuto = siguienteNumero.toString().padStart(3, '0');
 
-  const persona = this.personasRepository.create({
-    ...createPersonaDto,
-    numero: siguienteNumero,
-    codigo: codigoAuto,
-  });
-  return this.personasRepository.save(persona);
-}
+    const persona = this.personasRepository.create({
+      ...createPersonaDto,
+      numero: siguienteNumero,
+      codigo: codigoAuto,
+    });
+    return this.personasRepository.save(persona);
+  }
 
   async findAll(): Promise<Persona[]> {
     return this.personasRepository.find({

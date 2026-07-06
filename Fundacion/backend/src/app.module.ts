@@ -20,10 +20,10 @@ import { Auditoria } from './entities/auditoria.entity';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'xavier444',
+      password: '12345',
       database: 'personas_db',
       entities: [Persona, Pais, Usuario, Auditoria],
-      autoLoadEntities: false,
+      autoLoadEntities: true,
       synchronize: true,
     }),
 
